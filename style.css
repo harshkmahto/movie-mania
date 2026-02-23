@@ -1,0 +1,284 @@
+*{
+    margin: 0;
+    padding: 0;
+    
+}
+body{
+    background-color: black;
+    color: rgba(243, 162, 12, 0.925);
+     font-family: "Playfair Display", serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    transition: 0.3s;
+}
+
+nav {
+    background-color: rgba(200, 204, 207, 0.082);
+    backdrop-filter: 20%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;   /* use padding instead of margin */
+    height: 80px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-left{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.nav-left i{
+    font-size: 60px;
+    color: rgba(243, 162, 12, 0.925);
+}
+
+.nav-left a{
+    text-decoration: none;
+    color: rgba(243, 162, 12, 0.925);
+}
+
+.nav-mid{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.serchbar input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    padding-left: 15px;
+    font-size: 16px;
+}
+
+.serchbar {
+    width: 300px;
+    height: 40px;
+    border: 1px solid white;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-right: 40px;
+}
+
+.serchbar i{
+    position: absolute;
+    right: 18px;
+    font-size: larger;
+    cursor: pointer;
+}
+.serchbar i:hover{
+    transform: scale(1.5);
+    transition: 0.7s;
+}
+
+.nav-right{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+
+}
+.rating{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    text-decoration: none;
+}
+.nav-right a{
+    text-decoration: none;
+    color: rgb(248, 248, 28);
+}
+.nav-right a:hover{
+    text-decoration: underline;
+}
+
+@media (max-width:800px) {
+    .serchbar{
+        display: none;
+    }
+    .nav-right{
+        display: none;
+    }
+    
+}
+
+.top{
+    position: fixed;
+    right: 35px;
+    bottom: 55px;
+     opacity: 0;
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+.top.active {
+    opacity: 1;
+    pointer-events: auto;
+
+}
+.ontop{
+    width: 40px;
+    height: 40px;
+    border: white solid 1px;
+    border-radius: 50%;
+    text-align: center;
+    cursor: pointer;
+
+}
+.ontop i{
+    font-size: larger;
+    padding-top: 10px;
+}
+.ontop i:hover{
+    transform: scale(1.3);
+    transition: 0.3s;
+}
+
+
+/* MOVIES GRID */
+.movies {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 30px;
+    padding: 40px;
+}
+
+/* MOVIE CARD */
+.movie {
+    background: rgba(243, 162, 12, 0.089);   /* same background */
+    backdrop-filter: 20px;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.movie:hover {
+    transform: translateY(-6px);
+}
+
+/* IMAGE */
+.movie img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+/* TEXT SECTION */
+.movie h3 {
+    font-size: 18px;
+    margin: 10px 0 5px 0;
+    color: white;
+    text-align: center;
+}
+
+.movie p {
+    font-size: 14px;
+    margin: 3px 0;
+    color: rgb(218, 216, 213);
+    text-align: center;
+}
+.rat{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 22px;
+    color: rgb(187, 218, 12);
+}
+.ratings{
+    color: rgb(13, 199, 231);
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #333;
+    border-top: 5px solid rgba(243, 162, 12, 0.925);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 40px auto;
+    display: none;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .movies {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .movie img {
+        height: 220px;
+    }
+}
+
+/* FILTER BUTTON */
+.filter {
+    position: fixed;
+    bottom: 90px;
+    left: 30px;
+    z-index: 1000;
+}
+
+/* ROUND BUTTON */
+#filterBtn {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(243, 162, 12, 0.925);
+    color: black;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+}
+
+/* MENU */
+.filter-menu {
+    position: absolute;
+    bottom: 70px;
+    left: 0;
+    background: #1a1a1a;
+    border-radius: 12px;
+    padding: 10px;
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    width: 160px;
+}
+
+/* MENU ITEMS */
+.filter-menu p {
+    margin: 0;
+    padding: 8px;
+    color: white;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.filter-menu p:hover {
+    background: rgba(243, 162, 12, 0.2);
+}
+
+
+
+
+html {
+    scroll-behavior: smooth;
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOVIE MANIA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    </head>
+<body>
+    <nav>
+        <div class="nav-left">
+           <a href="index.html"> <i class="fa-solid fa-film"></i></a>
+          <a href="index.html"> <h1>MOVIE MANIA</h1> </a>
+
+        </div>
+        <div class="nav-mid">
+            <div class="serchbar">
+                <input type="text" id="searchInput" placeholder="Serching movie..." >
+                <i id="searchBtn" class="fa-brands fa-sistrix"></i>
+            </div>
+        </div>
+        <div class="nav-right">
+        <a href="#">  <div class="rating">
+            <i class="fa-solid fa-star"></i>
+            <p id="rated">Most Rating</p>
+        </div> </a>
+        </div>
+    </nav>
+
+    <!-- Floating Filter Button -->
+<div class="filter">
+    <button id="filterBtn">
+        <i class="fa-solid fa-filter"></i>
+    </button>
+
+    <div class="filter-menu" id="filterMenu">
+        <p data-type="popular">Popular</p>
+        <p data-type="bollywood">Bollywood</p>
+        <p data-type="hollywood">Hollywood</p>
+        <p data-type="webseries">Web Series</p>
+        <p data-type="anime">Anime</p>
+    </div>
+</div>
+
+    <div class="spinner" id="spinner"></div>
+
+    <div class="movies"></div>
+
+
+    <section class="top">
+        <div class="ontop">
+            <i class="fa-solid fa-angle-up"></i>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
